@@ -13,7 +13,7 @@ Pokazujemy, jak **sposób zaimplementowania tego samego zadania w Go** wpływa n
 
 Na liście projektów są też tematy pokrewne, więc żeby się z nimi nie dublować:
 
-- **Robimy:** porównania różnych implementacji *w samym Go* – wybór struktur danych, prealokacja, układ danych w pamięci, buforowanie, synchronizacja, implementacja hashmapy na różne sposoby (chaining z wyszukiwaniem liniowym i z drzewem czerwono-czarnym, adresowanie otwarte z linear probing, wbudowany `map`).
+- **Robimy:** porównania różnych implementacji *w samym Go*, czyli wybór struktur danych, prealokacja, układ danych w pamięci, buforowanie, synchronizacja, implementacja hashmapy na różne sposoby (chaining z wyszukiwaniem liniowym i z drzewem czerwono-czarnym, adresowanie otwarte z linear probing, wbudowany `map`).
 
 ## Scenariusze
 
@@ -21,13 +21,13 @@ Na liście projektów są też tematy pokrewne, więc żeby się z nimi nie dubl
 |---|---|---|---|
 | 1 | Sklejanie stringów | `+` w pętli, `fmt.Sprintf`, `strings.Builder` | niemutowalność stringów, liczba alokacji |
 | 2 | Prealokacja | `append` od zera vs `make(…, 0, n)`; `map` bez i z podaną pojemnością | realokacje i kopiowanie przy rośnięciu |
-| 3 | Wybór struktury danych | gotowe struktury – wyszukiwanie: liniowo w slice, `map`, binarnie w posortowanym slice | złożoność O(n) / O(1) / O(log n) vs stałe koszty |
+| 3 | Wybór struktury danych | gotowe struktury - wyszukiwanie: liniowo w slice, `map`, binarnie w posortowanym slice | złożoność O(n) / O(1) / O(log n) vs stałe koszty |
 | 4 | Lokalność pamięci | macierz 2D przechodzona wierszami vs kolumnami; tablica struktur vs struktura tablic | pamięć podręczna procesora (cache) |
 | 5 | Odczyt pliku | czytanie bez bufora vs `bufio` | liczba wywołań systemowych |
 | 6* | Wspólny licznik | `sync.Mutex`, `sync/atomic`, kanał | koszt blokad i komunikacji |
 | 7 | Implementacja hashmapy | chaining z wyszukiwaniem liniowym (slice/lista), chaining z drzewem czerwono-czarnym, adresowanie otwarte (linear probing), wbudowany `map` | obsługa kolizji, złożoność operacji, lokalność pamięci |
 
-\* Scenariusz 6 dotyka współbieżności – do potwierdzenia, czy nie wchodzi za bardzo w temat „Goroutines”.
+\* Scenariusz 6 dotyka współbieżności - do potwierdzenia, czy nie wchodzi za bardzo w temat „Goroutines”.
 Scenariusz 3 porównuje gotowe struktury danych, natomiast scenariusz 7 skupia się na różnych sposobach implementacji samej hashmapy.
 
 ## Struktura repozytorium
